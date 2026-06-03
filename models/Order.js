@@ -47,17 +47,11 @@ const OrderSchema = new mongoose.Schema(
 );
 
 // Auto-generate order number before save
-OrderSchema.pre('save', function (next) {
+OrderSchema.pre('save', async function () {
   if (!this.orderNumber) {
     const prefix = this.type === 'quotation' ? 'QT' : 'ORD';
-    mongoose.models.Order.countDocuments()
-      .then(count => {
-        this.orderNumber = `${prefix}-${String(count + 1).padStart(5, '0')}`;
-        next();
-      })
-      .catch(err => next(err));
-  } else {
-    next();
+    const count = await mongoose.models.Order.countDocuments();
+    this.orderNumber = `${prefix}-${String(count + 1).padStart(5, '0')}`;
   }
 });
 
