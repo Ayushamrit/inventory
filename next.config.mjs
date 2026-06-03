@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
+  // Allow mongoose to work properly in Next.js API routes
+  serverExternalPackages: ['mongoose', 'bcryptjs'],
 };
 
 export default nextConfig;
